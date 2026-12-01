@@ -5,7 +5,7 @@ const getUsers = () => {
 };
 
 // ---------- Elements ----------
-const modal = document.querySelector("#authModal");
+const authPage = document.querySelector("#authPage");
 const regForm = document.querySelector("#regForm");
 const logForm = document.querySelector("#logForm");
 const regMsg = document.querySelector("#regMsg");
@@ -13,12 +13,52 @@ const logMsg = document.querySelector("#logMsg");
 const greeting = document.querySelector("#userGreeting");
 const loginItem = document.querySelector("#openLogin");
 const logoutItem = document.querySelector("#logout");
+const heroTitle = document.querySelector("#heroTitle");
+const searchBox = document.querySelector("#search");
+const searchInfo = document.querySelector("#searchInfo");
+const chips = document.querySelectorAll(".chip");
+const items = document.querySelectorAll(".notice, #deadlines tbody tr");
 
 // Show a message (green when ok is true, red otherwise)
 const say = (el, text, ok = false) => {
   el.textContent = text;
   el.classList.toggle("ok", ok);
 };
+
+// ---------- Welcome plate: today's date ----------
+document.querySelector("#heroDate").textContent =
+  new Date().toLocaleDateString("en-GB", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric",
+  });
+
+// ---------- Search: hides notices and deadlines that do not match ----------
+const runSearch = () => {
+  const text = searchBox.value.trim();
+  const q = text.toLowerCase();
+  let found = 0;
+
+  items.forEach((item) => {
+    const match = item.textContent.toLowerCase().includes(q);
+    item.classList.toggle("hidden", !match);
+    if (match) found++;
+  });
+
+  chips.forEach((c) => c.classList.toggle("active", c.dataset.q.toLowerCase() === q));
+
+  if (!q) say(searchInfo, "");
+  else if (found) say(searchInfo, `${found} result${found === 1 ? "" : "s"} for “${text}”`);
+  else say(searchInfo, `Nothing matches “${text}”. Try another word or choose All.`);
+};
+
+searchBox.addEventListener("input", runSearch);
+
+// Enter jumps to the first result
+searchBox.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  document
+    .querySelector(".notice:not(.hidden), #deadlines tbody tr:not(.hidden)")
+    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+});
 
 // ---------- Switch between the login and register forms ----------
 const showForm = (name) => {
@@ -28,13 +68,20 @@ const showForm = (name) => {
   say(regMsg, "");
 };
 
-const openModal = (name) => {
+// ---------- Login page: it replaces the home page until "Back to home" ----------
+const openAuth = (name) => {
   showForm(name);
-  modal.classList.remove("hidden");
+  document.body.classList.add("auth-open");
+  authPage.classList.remove("hidden");
+  window.scrollTo(0, 0);
   (name === "login" ? logForm : regForm).elements[0].focus();
 };
 
-const closeModal = () => modal.classList.add("hidden");
+const closeAuth = () => {
+  document.body.classList.remove("auth-open");
+  authPage.classList.add("hidden");
+  window.scrollTo(0, 0);
+};
 
 // ---------- Nav line: Login, or the name and Log out ----------
 const updateNav = () => {
@@ -45,13 +92,21 @@ const updateNav = () => {
   greeting.classList.toggle("hidden", !user);
   logoutItem.classList.toggle("hidden", !user);
   loginItem.classList.toggle("hidden", !!user);
+  heroTitle.textContent = user
+    ? `Welcome back, ${user.name}`
+    : "Welcome to the school notice board";
 };
 
 // One click listener handles the buttons and links
 document.addEventListener("click", (e) => {
   const on = (id) => e.target.closest("#" + id);
+  const chip = e.target.closest(".chip");
 
-  if (on("openLogin")) openModal("login");
+  if (chip) {
+    searchBox.value = chip.dataset.q;
+    runSearch();
+  }
+  if (on("openLogin")) openAuth("login");
   if (on("toRegister")) {
     e.preventDefault();
     showForm("register");
@@ -66,11 +121,11 @@ document.addEventListener("click", (e) => {
     localStorage.removeItem("currentUser");
     updateNav();
   }
-  if (on("closeModal") || e.target === modal) closeModal();
+  if (on("backHome")) closeAuth();
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
+  if (e.key === "Escape" && document.body.classList.contains("auth-open")) closeAuth();
 });
 
 // ---------- Check the registration form, then save the user ----------
@@ -109,7 +164,7 @@ logForm.addEventListener("submit", (e) => {
   if (user?.password === f.password.value) {
     localStorage.setItem("currentUser", user.email);
     logForm.reset();
-    closeModal();
+    closeAuth();
     updateNav();
   } else {
     say(logMsg, "Wrong email or password");

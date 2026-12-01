@@ -21,6 +21,7 @@
     </div>
     <nav aria-label="Main">
       <ul>
+        <li><a href="#home">Home</a></li>
         <li><a href="#notices">Notices</a></li>
         <li><a href="#deadlines">Deadlines</a></li>
         <li><a href="#submit">Post a notice</a></li>
@@ -33,6 +34,28 @@
   </header>
 
   <main>
+    <!-- WELCOME PLATE with search -->
+    <section id="home" class="hero">
+      <p id="heroDate" class="hero-date"></p>
+      <h2 id="heroTitle">Welcome to the school notice board</h2>
+      <p class="hero-text">Announcements, deadlines and events for Pinmilapil National High School, all in one place.</p>
+
+      <div class="search" role="search">
+        <label for="search" class="sr-only">Search notices and deadlines</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="search" placeholder="Search notices and deadlines" autocomplete="off">
+      </div>
+
+      <div class="chips" aria-label="Filter by category">
+        <button type="button" class="chip active" data-q="">All</button>
+        <button type="button" class="chip" data-q="Academic">Academic</button>
+        <button type="button" class="chip" data-q="Event">Event</button>
+        <button type="button" class="chip" data-q="General">General</button>
+      </div>
+
+      <p id="searchInfo" class="search-info" aria-live="polite"></p>
+    </section>
+
     <section id="notices">
       <h2>Notices</h2>
 
@@ -119,10 +142,11 @@
     <p>&copy; 2026 PINMILAPIL NATIONAL HIGH SCHOOL</p>
   </footer>
 
-  <!-- LOGIN POPUP (Register is a choice inside it) -->
-  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Account">
-    <div class="modal-box">
-      <button type="button" id="closeModal" class="close" aria-label="Close">&times;</button>
+  <!-- LOGIN PAGE: when open, it is the only thing on screen (Register is a choice inside it) -->
+  <section id="authPage" class="auth-page hidden" aria-label="Account">
+    <div class="auth-card">
+      <button type="button" id="backHome" class="back-btn">&larr; Back to home</button>
+      <p class="auth-school">Pinmilapil National High School</p>
 
       <form id="logForm" class="auth-form">
         <h2>Log in</h2>
@@ -144,7 +168,7 @@
         <a href="#" id="toLogin" class="switch">I have an account</a>
       </form>
     </div>
-  </div>
+  </section>
 
   <script src="script.js"></script>
 </body>
