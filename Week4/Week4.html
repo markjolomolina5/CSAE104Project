@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PINMILAPIL NATIONAL HIGH SCHOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,7 +19,7 @@
 
   <header>
     <div class="brand">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaNO6EZSB5v_lxug-3Jfk44-GjUW7NED9FfS60PCPKbBjJE9s5r6VWk50&s=10" alt="Pinmilapil National High School logo" class="logo" width="56" height="56">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaNO6EZSB5v_lxug-3Jfk44-GjUW7NED9FfS60PCPKbBjJE9s5r6VWk50&s=10" alt="Pinmilapil National High School logo" class="logo" width="42" height="42">
       <h1>PINMILAPIL NATIONAL HIGH SCHOOL</h1>
     </div>
     <nav aria-label="Main">
@@ -56,43 +59,65 @@
       <p id="searchInfo" class="search-info" aria-live="polite"></p>
     </section>
 
-    <section id="notices">
-      <h2>Notices</h2>
+    <!-- NOTICES (timeline) and DEADLINES, side by side on wide screens -->
+    <div class="board">
+      <section id="notices">
+        <h2>Notices</h2>
 
-      <article class="notice">
-        <h3>Enrolment Schedule Released</h3>
-        <p class="meta">
-          <time datetime="2026-11-14">14 November 2026</time> · <span class="tag">Academic</span>
-        </p>
-        <p>The enrolment schedule for next term is now available. Check your assigned date and time before the deadline.</p>
-      </article>
+        <article class="notice">
+          <time datetime="2026-11-14">14 November 2026</time>
+          <h3>Enrolment Schedule Released</h3>
+          <p>The enrolment schedule for next term is now available. Check your assigned date and time before the deadline.</p>
+          <span class="tag">Academic</span>
+        </article>
 
-      <article class="notice">
-        <h3>Library Extended Hours During Finals</h3>
-        <p class="meta">
-          <time datetime="2026-11-13">13 November 2026</time> · <span class="tag">Academic</span>
-        </p>
-        <p>The library will stay open until 10 PM on weekdays during finals week. Bring your school ID at the entrance.</p>
-      </article>
+        <article class="notice">
+          <time datetime="2026-11-13">13 November 2026</time>
+          <h3>Library Extended Hours During Finals</h3>
+          <p>The library will stay open until 10 PM on weekdays during finals week. Bring your school ID at the entrance.</p>
+          <span class="tag">Academic</span>
+        </article>
 
-      <article class="notice">
-        <h3>Computer Lab Maintenance on Saturday</h3>
-        <p class="meta">
-          <time datetime="2026-11-12">12 November 2026</time> · <span class="tag">General</span>
-        </p>
-        <p>The computer laboratories will be closed this Saturday for system updates. Regular schedules resume on Monday.</p>
-      </article>
-    </section>
+        <article class="notice">
+          <time datetime="2026-11-12">12 November 2026</time>
+          <h3>Computer Lab Maintenance on Saturday</h3>
+          <p>The computer laboratories will be closed this Saturday for system updates. Regular schedules resume on Monday.</p>
+          <span class="tag">General</span>
+        </article>
+      </section>
+
+      <section id="deadlines">
+        <h2>Upcoming deadlines</h2>
+
+        <h3>Categories</h3>
+        <ul>
+          <li>Academic</li>
+          <li>Event</li>
+          <li>General</li>
+        </ul>
+
+        <table>
+          <caption>Deadlines this month</caption>
+          <thead>
+            <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Enrolment ends</td><td>20 January</td></tr>
+            <tr><td>Programming contest registration</td><td>25 January</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
 
     <section id="submit">
       <h2>Post a notice</h2>
       <form action="#" method="post" class="post-form">
-        <p>
-          <label for="title">Title</label><br>
+        <p class="full">
+          <label for="title">Title</label>
           <input type="text" id="title" name="title" required maxlength="100">
         </p>
         <p>
-          <label for="category">Category</label><br>
+          <label for="category">Category</label>
           <select id="category" name="category">
             <option value="academic">Academic</option>
             <option value="event">Event</option>
@@ -100,41 +125,19 @@
           </select>
         </p>
         <p>
-          <label for="date">Date</label><br>
+          <label for="date">Date</label>
           <input type="date" id="date" name="date">
         </p>
-        <p>
-          <label for="message">Message</label><br>
+        <p class="full">
+          <label for="message">Message</label>
           <textarea id="message" name="message" rows="4" required></textarea>
         </p>
-        <p>
-          <label for="email">Your email</label><br>
+        <p class="full">
+          <label for="email">Your email</label>
           <input type="email" id="email" name="email" required>
         </p>
         <button type="submit">Post notice</button>
       </form>
-    </section>
-
-    <section id="deadlines">
-      <h2>Upcoming deadlines</h2>
-
-      <h3>Categories</h3>
-      <ul>
-        <li>Academic</li>
-        <li>Event</li>
-        <li>General</li>
-      </ul>
-
-      <table>
-        <caption>Deadlines this month</caption>
-        <thead>
-          <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Enrolment ends</td><td>20 January</td></tr>
-          <tr><td>Programming contest registration</td><td>25 January</td></tr>
-        </tbody>
-      </table>
     </section>
   </main>
 
